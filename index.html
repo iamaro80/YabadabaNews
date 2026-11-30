@@ -106,6 +106,13 @@ main{max-width:none;justify-content:stretch;padding:0 clamp(10px,2vw,32px) clamp
 #theme:active{transform:scale(.92)}
 ::selection{background:var(--brand);color:#fff}
 @media (prefers-reduced-motion:reduce){.card:hover,.card:hover .badge,.card:active,#theme:active{transform:none}}
+@media (max-width:1000px),(max-height:600px){
+ html,body{height:auto;overflow:auto}
+ body{height:auto;min-height:100dvh}
+ main{flex:1;min-height:auto;padding-bottom:24px}
+ .news-list{flex:none;grid-auto-rows:auto;gap:12px}
+ .card{min-height:108px;padding:16px 10px}
+}
 </style>
 </head>
 <body>
