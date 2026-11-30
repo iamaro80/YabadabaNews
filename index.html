@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMaro News – الصحف الإلكترونية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=DM+Sans:wght@700&family=Cairo:wght@400;600;700&family=Fragment+Mono&display=swap" rel="stylesheet">
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||"light"</script>
+<style>
+:root{--section:#F7F7F5;--panel:#FBFAF9;--band:#F1F2EA;--brand:#E4544B;--brand-text:#C9443A;--heading:#1C1917;--body:#57534E;--muted:#79716B;--border:#E7E6E5;--lift:0 1px 2px rgba(28,25,23,.08);--float:0 12px 28px rgba(28,25,23,.12);--glow:rgba(228,84,75,.35);--line:.05;color-scheme:light}
+:root[data-theme="dark"]{--section:#171412;--panel:#201C19;--band:#241F1B;--brand:#E4544B;--brand-text:#FF8A80;--heading:#F7F5F2;--body:#D6D1CB;--muted:#A8A29B;--border:#38322D;--lift:0 1px 2px rgba(0,0,0,.4);--float:0 12px 28px rgba(0,0,0,.5);--glow:rgba(228,84,75,.4);--line:.07;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--section);color:var(--body);font-family:"Inter","Cairo",system-ui,sans-serif;font-size:1rem;line-height:1.6;transition:background-color .25s,color .25s}
+h1,.name{font-family:"DM Sans","Cairo",sans-serif}
+.hero{position:relative;text-align:center;padding:clamp(40px,8vw,88px) 16px 72px;background:linear-gradient(var(--band) 70%,var(--section)),var(--band);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M0 32 32 0' stroke='%23000' stroke-opacity='.05'/%3E%3C/svg%3E");opacity:calc(var(--line)*10);filter:invert(var(--inv,0));-webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent)}
+:root[data-theme="dark"] .hero::before{--inv:1;opacity:calc(var(--line)*10)}
+.eyebrow{display:inline-block;font-family:"Fragment Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-text);margin-bottom:12px}
+h1{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.15;font-size:clamp(2.25rem,7vw,4.5rem);color:var(--heading)}
+.hero p{margin:12px auto 0;max-width:520px;color:var(--muted);font-size:1.1rem}
+.search{display:block;width:100%;max-width:440px;margin:28px auto 0;height:48px;padding:0 22px;font:inherit;color:var(--heading);background:var(--panel);border:1px solid var(--border);border-radius:999px;box-shadow:var(--lift)}
+.search::placeholder{color:var(--muted)}
+#theme{position:absolute;inset-block-start:16px;inset-inline-end:16px;width:44px;height:44px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--heading);box-shadow:var(--lift);cursor:pointer;transition:box-shadow .2s}
+#theme .moon{display:none}
+:root[data-theme="dark"] #theme .sun{display:none}
+:root[data-theme="dark"] #theme .moon{display:block}
+.search:focus-visible,.card:focus-visible,#theme:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+main{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,48px) 64px}
+.news-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 20px;background:var(--panel);color:var(--heading);text-decoration:none;border:1px solid var(--border);border-radius:24px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.badge{flex:none;width:40px;height:40px;border-radius:999px;display:grid;place-items:center;background:var(--brand-c);color:#fff;font-family:"DM Sans","Cairo",sans-serif;font-weight:700;font-size:1.05rem}
+.name{flex:1;font-weight:700;font-size:1.1rem}
+.go{flex:none;color:var(--muted);transform:scaleX(-1);transition:color .2s}
+@media (hover:hover){.card:hover{transform:translateY(-2px);border-color:var(--brand);box-shadow:var(--float)}.card:hover .go{color:var(--brand-text)}#theme:hover{box-shadow:var(--float)}}
+.card:active{transform:scale(.98)}
+.empty{display:none;text-align:center;color:var(--muted);margin-top:24px}
+footer{background:var(--band);text-align:center;padding:28px 16px;font-family:"Fragment Mono",monospace;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.flag-strip{height:6px;background:linear-gradient(90deg,#000 0 33.3%,#fff 0 66.6%,#007a3d 0);border-bottom:1px solid var(--border)}
+footer .flag-strip{margin:-28px -16px 20px}
+.flag{display:block;margin:0 auto 20px;width:72px;height:36px;border-radius:6px;box-shadow:var(--lift)}
+.divider{display:flex;justify-content:center;margin:16px 0}
+.divider i{width:56px;height:4px;border-radius:999px;background:var(--brand)}
+.search-wrap{position:relative;max-width:440px;margin:28px auto 0;color:var(--muted)}
+.search-wrap svg{position:absolute;inset-block-start:14px;inset-inline-start:18px;pointer-events:none}
+.search-wrap .search{margin:0;padding-inline-start:48px}
+.search{text-align:start}
+/* ---- fit-to-screen: no scrolling ---- */
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;height:100dvh}
+.flag-strip{flex:none;height:4px}
+.hero{flex:none;padding:clamp(6px,2vh,24px) 12px clamp(10px,3vh,32px)}
+.flag{width:clamp(36px,6vh,64px);height:clamp(18px,3vh,32px);margin-bottom:clamp(4px,1vh,12px)}
+.eyebrow{margin-bottom:0;font-size:clamp(.6rem,1.5vh,.75rem)}
+h1{font-size:clamp(1.3rem,5vh,3rem)}
+.divider{margin:clamp(4px,1vh,12px) 0}
+.hero p{margin-top:0;font-size:clamp(.75rem,2vh,1.05rem)}
+.search-wrap{margin-top:clamp(6px,1.5vh,16px)}
+.search{height:clamp(34px,5.5vh,46px)}
+.search-wrap svg{inset-block-start:50%;translate:0 -50%}
+#theme{width:clamp(34px,5.5vh,44px);height:clamp(34px,5.5vh,44px);inset-block-start:8px;inset-inline-end:8px}
+main{flex:1;min-height:0;display:flex;flex-direction:column;width:100%;padding:0 clamp(8px,2vw,32px) clamp(8px,1.5vh,16px)}
+.news-list{flex:1;min-height:0;grid-template-columns:repeat(5,1fr);grid-auto-rows:1fr;gap:clamp(6px,1.5vh,14px)}
+.card{min-height:0;min-width:0;padding:0 clamp(8px,1.4vw,18px);gap:clamp(6px,1vw,12px);border-radius:clamp(14px,3vh,24px)}
+.badge{width:clamp(24px,5vh,40px);height:clamp(24px,5vh,40px);font-size:clamp(.7rem,2vh,1.05rem)}
+.name{font-size:clamp(.8rem,2.2vh,1.1rem);line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.go{width:clamp(12px,2vh,18px);height:clamp(12px,2vh,18px)}
+.empty{margin:8px 0 0}
+footer{flex:none;padding:clamp(4px,1vh,12px) 8px;font-size:clamp(.55rem,1.4vh,.75rem)}
+footer .flag-strip{display:none}
+@media (max-width:1000px){.news-list{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.news-list{grid-template-columns:repeat(2,1fr)}.go{display:none}}
+@media (max-height:520px){.divider,.flag,.hero p,footer{display:none}}
+/* ---- tighter spacing ---- */
+main{max-width:1100px;justify-content:center;padding-block:clamp(6px,1.5vh,16px)}
+.news-list{flex:none;max-height:100%;grid-auto-rows:clamp(46px,9vh,68px);gap:clamp(8px,1.4vh,12px);align-content:center}
+.card{border-radius:clamp(14px,2.4vh,20px)}
+.hero{padding-bottom:clamp(8px,2vh,20px)}
+@media (max-width:560px){.news-list{grid-auto-rows:clamp(42px,8vh,56px)}}
+/* ---- big cards, evenly distributed ---- */
+main{max-width:none;justify-content:stretch;padding:0 clamp(10px,2vw,32px) clamp(10px,2vh,24px)}
+.news-list{flex:1;max-height:none;align-content:stretch;grid-auto-rows:1fr;gap:clamp(10px,2vh,20px)}
+@media (max-width:560px){.news-list{grid-auto-rows:1fr}}
+.card{flex-direction:column;justify-content:center;text-align:center;gap:clamp(4px,1.2vh,12px);padding:6px;position:relative}
+.badge{width:clamp(30px,8vh,64px);height:clamp(30px,8vh,64px);font-size:clamp(.9rem,3.2vh,1.7rem)}
+.name{flex:none;max-width:100%;font-size:clamp(.9rem,2.8vh,1.4rem);white-space:nowrap}
+.go{display:block;position:absolute;inset-block-start:clamp(6px,1.2vh,12px);inset-inline-end:clamp(8px,1.2vw,14px);width:clamp(12px,2vh,18px);height:clamp(12px,2vh,18px)}
+/* ---- polish ---- */
+:root{--muted:#6B635D}
+.card{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,border-color .2s,background-color .2s;box-shadow:var(--lift)}
+.badge{transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--border)}
+:root[data-theme="dark"] .badge{box-shadow:0 0 0 3px var(--panel),0 0 0 4px rgba(255,255,255,.28)}
+@media (hover:hover){
+ .card:hover{border-color:var(--brand-c);background:color-mix(in srgb,var(--brand-c) 7%,var(--panel));box-shadow:var(--float),0 0 0 1px var(--brand-c)}
+ .card:hover .badge{transform:scale(1.08) rotate(-4deg);box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--brand-c)}
+ .card:hover .go{color:var(--brand-c);transform:scaleX(-1) translate(2px,-2px)}
+}
+:root[data-theme="dark"] .card:hover{background:color-mix(in srgb,var(--brand-c) 18%,var(--panel))}
+.card:active{transform:scale(.97);box-shadow:var(--lift)}
+.card:focus-visible{outline:3px solid var(--brand);outline-offset:3px;border-color:var(--brand)}
+.name{letter-spacing:0;color:var(--heading)}
+.search:hover{border-color:var(--muted)}
+.search:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 20%,transparent);outline:none}
+#theme:active{transform:scale(.92)}
+::selection{background:var(--brand);color:#fff}
+@media (prefers-reduced-motion:reduce){.card:hover,.card:hover .badge,.card:active,#theme:active{transform:none}}
+</style>
+</head>
+<body>
+<div class="flag-strip" aria-hidden="true"></div>
+<header class="hero">
+    <button id="theme" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="تبديل الوضع"><svg class="sun" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <svg class="flag" viewBox="0 0 96 48" width="96" height="48" role="img" aria-label="العلم الأردني"><rect width="96" height="16" fill="#000"/><rect y="16" width="96" height="16" fill="#fff" stroke="#e8dfd0"/><rect y="32" width="96" height="16" fill="#007a3d"/><path d="M0 0 54 24 0 48Z" fill="#ce1126"/><polygon points="19.00,18.50 20.04,21.84 23.30,20.57 21.34,23.47 24.36,25.22 20.88,25.50 21.39,28.96 19.00,26.40 16.61,28.96 17.12,25.50 13.64,25.22 16.66,23.47 14.70,20.57 17.96,21.84" fill="#fff"/></svg>
+    <span class="eyebrow">iMaro News</span><br>
+    <h1>الصحف الإلكترونية</h1>
+    <div class="divider" aria-hidden="true"><i></i></div>
+    <p>مصادر الأخبار المفضلة في مكان واحد</p>
+    <div class="search-wrap">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="search" id="q" type="search" placeholder="ابحث عن موقع…" aria-label="ابحث عن موقع إخباري" autocomplete="off">
+    </div>
+  </header>
+<main>
+  <ul class="news-list" id="list">
+      <li><a class="card" href="https://arabicpost.net/" target="_blank" rel="noopener noreferrer" style="--brand-c:#0f766e" data-name="arabicpost"><span class="badge" aria-hidden="true">A</span><span class="name">Arabicpost</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="http://www.alquds.co.uk/" target="_blank" rel="noopener noreferrer" style="--brand-c:#b45309" data-name="القدس العربي"><span class="badge" aria-hidden="true">ق</span><span class="name">القدس العربي</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="http://royanews.tv" target="_blank" rel="noopener noreferrer" style="--brand-c:#0284c7" data-name="رؤيا الإخباري"><span class="badge" aria-hidden="true">ر</span><span class="name">رؤيا الإخباري</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="http://www.ammonnews.net/" target="_blank" rel="noopener noreferrer" style="--brand-c:#475569" data-name="عمون الإخبارية"><span class="badge" aria-hidden="true">ع</span><span class="name">عمون الإخبارية</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="https://www.almamlakatv.com/" target="_blank" rel="noopener noreferrer" style="--brand-c:#9d0a0e" data-name="المملكة"><span class="badge" aria-hidden="true">م</span><span class="name">المملكة</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="https://jo24.net/" target="_blank" rel="noopener noreferrer" style="--brand-c:#4d7c0f" data-name="جو 24"><span class="badge" aria-hidden="true">ج</span><span class="name">جو 24</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="http://www.bbc.co.uk/arabic/" target="_blank" rel="noopener noreferrer" style="--brand-c:#bb1919" data-name="بي بي سي العربية"><span class="badge" aria-hidden="true">B</span><span class="name">بي بي سي العربية</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="http://www.raialyoum.com/" target="_blank" rel="noopener noreferrer" style="--brand-c:#c2410c" data-name="الرأي اليوم"><span class="badge" aria-hidden="true">ر</span><span class="name">الرأي اليوم</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="http://www.aljazeera.net" target="_blank" rel="noopener noreferrer" style="--brand-c:#a16207" data-name="الجزيرة.نت"><span class="badge" aria-hidden="true">ج</span><span class="name">الجزيرة.نت</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="https://www.middleeasteye.net/" target="_blank" rel="noopener noreferrer" style="--brand-c:#512f70" data-name="middle east eye"><span class="badge" aria-hidden="true">M</span><span class="name">Middle East Eye</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="http://www.jordanzad.com/" target="_blank" rel="noopener noreferrer" style="--brand-c:#047857" data-name="زاد الأردن"><span class="badge" aria-hidden="true">ز</span><span class="name">زاد الأردن</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="https://husna.fm/" target="_blank" rel="noopener noreferrer" style="--brand-c:#0891b2" data-name="حسنى"><span class="badge" aria-hidden="true">ح</span><span class="name">حسنى</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="https://www.theguardian.com/world/middleeast" target="_blank" rel="noopener noreferrer" style="--brand-c:#052962" data-name="the guardian"><span class="badge" aria-hidden="true">G</span><span class="name">The Guardian</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="https://arabic.rt.com/" target="_blank" rel="noopener noreferrer" style="--brand-c:#3f6212" data-name="rt"><span class="badge" aria-hidden="true">R</span><span class="name">RT</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+      <li><a class="card" href="http://www.assabeel.net/" target="_blank" rel="noopener noreferrer" style="--brand-c:#1f2937" data-name="جريدة السبيل"><span class="badge" aria-hidden="true">س</span><span class="name">جريدة السبيل</span><svg class="go" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+  </ul>
+  <p class="empty" id="empty" role="status">لا توجد نتائج مطابقة</p>
+</main>
+<footer><div class="flag-strip" aria-hidden="true"></div>صُنع في الأردن</footer>
+<script>
+const q=document.getElementById('q'),cards=[...document.querySelectorAll('#list li')],empty=document.getElementById('empty');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;
+cards.forEach(li=>{const m=li.firstElementChild.dataset.name.includes(v);li.hidden=!m;n+=m});
+empty.style.display=n?'none':'block'});
+document.getElementById('theme').addEventListener('click',()=>{const r=document.documentElement,t=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=t;localStorage.setItem('theme',t)});
+</script>
+</body>
+</html>
